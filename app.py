@@ -11,7 +11,7 @@ from typing import Optional
 
 from attapy import Robot, Button
 
-TOKEN = os.getenv("BOT_TOKEN", "").strip()
+TOKEN = "71586755:AXd7BK9AG0zm_dAetgwR3xlJ9p48hEXwhzM"
 ADMIN_IDS = set()
 ADMIN_USERNAME = "mahdimirpour"
 DATABASE = "anonymous_chat.db"
