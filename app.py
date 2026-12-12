@@ -200,7 +200,7 @@ class Database:
                 """,
                 (name, age, city, gender, now, str(user_id))
             )
-                        connection.commit()
+                                    connection.commit()
 
     def update_session_sync(self, user_id, partner_id, status):
         now = time.time()
@@ -449,7 +449,7 @@ def get_setting_sync(key, default=""):
 
 async def db_call(function, *args):
     async with db_lock:
-                return await asyncio.to_thread(function, *args)
+                        return await asyncio.to_thread(function, *args)
 
 
 def user_id_of(message):
