@@ -601,15 +601,15 @@ async def show_main(message, user_id):
     if user and user["completed"]:
         await send(
             message,
-            "🏠 منوی اصلی\n\nاز دکمه‌های زیر استفاده کن.",
+            "🏠 منوی اصلی از دکمه‌های زیر استفاده کن.",
             profile_keyboard()
         )
     else:
         await send(
             message,
-            "👋 به چت ناشناس خوش اومدی.\n\n"
-            "برای استفاده باید پروفایلت رو کامل کنی.\n"
-            "فقط نام نمایشی، سن، جنسیت اختیاری و شهر لازم است.\n\n"
+            "👋 به چت ناشناس خوش اومدی."
+            "برای استفاده باید پروفایلت رو کامل کنی."
+            "فقط نام نمایشی، سن، جنسیت اختیاری و شهر لازم است."
             "⚠️ نام واقعی، شماره، آدرس دقیق یا اطلاعات خصوصی وارد نکن.",
             cancel_keyboard()
         )
@@ -618,7 +618,7 @@ async def show_main(message, user_id):
 
 async def begin_profile(user_id, message=None):
     user_states[user_id] = {"step": "name", "data": {}}
-    text = "۱ از ۴ · نام نمایشی\n\nیک نام یا لقب انتخاب کن؛ از نام واقعی و اطلاعات شخصی استفاده نکن:"
+    text = "۱ از ۴ · نام نمایشی یک نام یا لقب انتخاب کن؛ از نام واقعی و اطلاعات شخصی استفاده نکن:"
     if message:
         await send(message, text, cancel_keyboard())
     else:
@@ -630,7 +630,7 @@ async def ask_age(user_id, message=None):
         "step": "age",
         "data": user_states.get(user_id, {}).get("data", {})
     }
-    text = "۲ از ۴ · سن\n\nسن خودت را به عدد وارد کن."
+    text = "۲ از ۴ · سن سن خودت را به عدد وارد کن."
     if message:
         await send(message, text, cancel_keyboard())
     else:
@@ -642,7 +642,7 @@ async def ask_gender(user_id, message=None):
         "step": "gender",
         "data": user_states.get(user_id, {}).get("data", {})
     }
-    text = "۳ از ۴ · جنسیت\n\nیکی از گزینه‌ها را انتخاب کن:"
+    text = "۳ از ۴ · جنسیت یکی از گزینه‌ها را انتخاب کن:"
     if message:
         await send(message, text, gender_keyboard())
     else:
@@ -654,7 +654,7 @@ async def ask_city(user_id, message=None):
         "step": "city",
         "data": user_states.get(user_id, {}).get("data", {})
     }
-    text = "۴ از ۴ · شهر\n\nفقط نام شهر را وارد کن؛ نه محله، مدرسه یا آدرس دقیق."
+    text = "۴ از ۴ · شهر فقط نام شهر را وارد کن؛ نه محله، مدرسه یا آدرس دقیق."
     if message:
         await send(message, text, cancel_keyboard())
     else:
