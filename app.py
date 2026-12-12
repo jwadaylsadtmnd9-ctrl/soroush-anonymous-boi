@@ -51,7 +51,7 @@ PHONE_PATTERN = re.compile(r"(?<!\d)(?:\+?\d[\d\s().-]{7,}\d)(?!\d)")
 USERNAME_PATTERN = re.compile(r"(?i)(@[\w\d_]{3,})")
 INVITE_PATTERN = re.compile(r"(?i)(joinchat|invite|/join/|/add/)")
 BAD_WORDS = {
-    "کثافت", "احمق", "خفه شو", "بی‌شعور", "بی شعور"
+ "کثافت", "احمق", "خفه شو", "بی‌شعور", " کونی ر"
 }
 
 MAIN_MENU = [
@@ -618,7 +618,7 @@ async def show_main(message, user_id):
 
 async def begin_profile(user_id, message=None):
     user_states[user_id] = {"step": "name", "data": {}}
-    text = "۱ از ۴ · نام نمایشی\\n\\nیک نام یا لقب انتخاب کن؛ از نام واقعی و اطلاعات شخصی استفاده نکن:"
+    text = "۱ از ۴ · نام نمایشی\n\nیک نام یا لقب انتخاب کن؛ از نام واقعی و اطلاعات شخصی استفاده نکن:"
     if message:
         await send(message, text, cancel_keyboard())
     else:
@@ -630,7 +630,7 @@ async def ask_age(user_id, message=None):
         "step": "age",
         "data": user_states.get(user_id, {}).get("data", {})
     }
-    text = "۲ از ۴ · سن\\n\\nسن خودت را به عدد وارد کن."
+    text = "۲ از ۴ · سن\n\nسن خودت را به عدد وارد کن."
     if message:
         await send(message, text, cancel_keyboard())
     else:
@@ -642,7 +642,7 @@ async def ask_gender(user_id, message=None):
         "step": "gender",
         "data": user_states.get(user_id, {}).get("data", {})
     }
-    text = "۳ از ۴ · جنسیت\\n\\nیکی از گزینه‌ها را انتخاب کن:"
+    text = "۳ از ۴ · جنسیت\n\nیکی از گزینه‌ها را انتخاب کن:"
     if message:
         await send(message, text, gender_keyboard())
     else:
@@ -654,7 +654,7 @@ async def ask_city(user_id, message=None):
         "step": "city",
         "data": user_states.get(user_id, {}).get("data", {})
     }
-    text = "۴ از ۴ · شهر\\n\\nفقط نام شهر را وارد کن؛ نه محله، مدرسه یا آدرس دقیق."
+    text = "۴ از ۴ · شهر\n\nفقط نام شهر را وارد کن؛ نه محله، مدرسه یا آدرس دقیق."
     if message:
         await send(message, text, cancel_keyboard())
     else:
