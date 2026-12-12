@@ -78,6 +78,7 @@ MAIN_MENU = [
 ]
 
 CHAT_MENU = [
+    [Button.keyboard("👤 مشاهده پروفایل")],
     [Button.keyboard("⏭ نفر بعدی")],
     [Button.keyboard("🛑 پایان گفتگو"), Button.keyboard("🚨 گزارش و مسدودسازی")]
 ]
@@ -607,16 +608,46 @@ async def show_profile(message, user_id):
     if not user or not user.get("completed"):
         await send(message, "هنوز پروفایل کاملی نساختی. می‌تونی از گزینهٔ «ویرایش پروفایل» شروع کنی؛ ساخت پروفایل اختیاریه.", profile_keyboard())
         return
-    gender = user.get("gender") or "اعلام نشده"
+    async def show_profile(message, user_id):
+    user = await get_user(user_id)
+    if not user:
+        return
+
+    gender = user.get("gender") or "—"
+
     await send(
         message,
         "👤 پروفایل تو\n\n"
         f"نام نمایشی: {html.escape(user.get('display_name') or '—')}\n"
-        f"سن: {user.get('age') or '—'}\n"
         f"جنسیت: {html.escape(gender)}\n"
         f"شهر: {html.escape(user.get('city') or '—')}\n\n"
         "این اطلاعات برای نمایش به دیگران فرستاده نمی‌شه.",
         profile_keyboard()
+    )
+
+
+async def show_partner_profile(message, user_id):
+    session = await get_session(user_id)
+
+    if not session or session["status"] != "chatting" or not session.get("partner_id"):
+        await send(message, "الان داخل گفتگوی فعالی نیستی.")
+        return
+
+    partner_id = str(session["partner_id"])
+    partner = await get_user(partner_id)
+
+    if not partner or not partner.get("completed"):
+        await send(message, "👤 این کاربر هنوز پروفایل ثبت نکرده است.")
+        return
+
+    name = html.escape(partner.get("display_name") or "بدون نام")
+
+    await send(
+        message,
+        "👤 پروفایل هم‌صحبتت\n\n"
+        f"نام نمایشی: {name}\n"
+        "وضعیت: پروفایل ثبت‌شده ✅",
+        chat_keyboard()
     )
 
 
@@ -627,11 +658,6 @@ async def begin_profile(message, user_id):
 
 async def handle_profile_state(message, user_id, text):
     state = user_states.get(user_id)
-    if not state:
-        return False
-    if text == "لغو":
-        user_states.pop(user_id, None)
-        await show_main_menu(message, user_id)
         return True
     step = state.get("step")
     if step == "name":
